@@ -1,47 +1,60 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+  import {onMounted, onUnmounted} from 'vue' 
+  import { useHeader } from './composables/useHeader';
+  const {textList, index, startTimer, clearTimer} = useHeader();
+
+  onMounted(() => {
+    startTimer();
+  });
+
+  onUnmounted(
+    clearTimer()
+  );
+
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+  <section class="header">
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+    <div class="left-co">
+
+      <div class="txt">
+        <h1>EPICARDS</h1>
+        <h2>Le jeu de carte à collectionner <span>Epitech</span></h2>
+      </div>
+
+      <div class="img">
+        <img src="./assets/icon.png">
+      </div>
     </div>
-  </header>
 
-  <main>
-    <TheWelcome />
-  </main>
+    <div class="right-co">    
+      <div class="txt">
+        
+        <Transition name="fade" mode="out-in">
+          <div class="txt-line" :key="index">
+            <p v-for="text in textList[index]" :key="text">
+              {{ text }}
+            </p>
+          </div>
+        </Transition>
+
+        </div>  
+      <div class="qr">
+        <img src="./assets/qr.png" alt="">
+        <p><span>Scanne</span> ou <span>clique</span> pour soutenir le projet</p>
+      </div>
+    </div>
+
+  </section>
+  <section class="pres">
+
+  </section>
+  <section class="contact">
+
+  </section>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-}
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
 </style>

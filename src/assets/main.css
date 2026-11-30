@@ -1,35 +1,156 @@
-@import './base.css';
-
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+@font-face {
+  font-family: Anton;
+  src: url("fonts/Anton.ttf");
 }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+@font-face {
+  font-family: IBM;
+  src: url("fonts/IBM.ttf");
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+:root{
+  --background: rgb(31, 31, 31);
+  --white: rgb(255, 255, 255);
+  --blue: rgb(1, 58, 251);
+  --pink: rgb(255, 30, 247);
+  --green: #00FF97;
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+html, *{
+  margin: 0;
+}
 
-  #app {
+body{
+  font-family: Anton;
+}
+
+section{
+  height: 100dvh;
+  width: 100dvw;
+
+  /* background-color: #000000;
+  opacity: 0.8;
+  background-image:  linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(to right, #ffffff 1px, #000000 1px);
+  background-size: 70px 70px; */
+
+  background-image: url("grid.png");
+  background-position: top;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+   color: var(--white);
+}
+
+  .header{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
+
+    .left-co{
+
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+
+      
+      .txt{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+        flex-direction: column;
+        
+        span{
+          color: var(--green);
+        }
+
+        h1{
+          font-size: 7em;
+        }
+
+        h2{
+          font-family: IBM;
+          font-weight: normal;
+        }
+      }
+      .img{
+        display: flex;
+        justify-content: center;
+        img{
+          height: 13em;
+          animation: float 3s infinite;
+        }
+      }
+
+    }
+
+    .right-co{
+      display: grid;
+      grid-template-rows: 2fr 1fr;
+
+      background-color: var(--blue);
+
+      .txt{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: end;
+        padding: 5em;
+
+        p{
+          font-size: 2.7em;
+          font-family: IBM;
+          font-weight: 700;
+          text-align: end;
+        }
+      }
+
+      .qr{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1em;
+
+        font-family: IBM;
+        font-weight: 500;
+
+        span{
+          color: var(--pink);
+        }
+
+        img{
+          width: 10em;
+        }
+      }
+    }
   }
+  
+  @keyframes float {
+      0% {
+          transform: translateY(0) rotate(-20deg);
+      }
+
+      50% {
+          transform: translateY(-30px) rotate(20deg);
+      }
+
+      100% {
+          transform: translateY(0) rotate(-20deg);
+      }
+  }
+
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: all 0.5s ease-in-out;
+  }
+  .fade-enter-from {
+    opacity: 0;
+    transform: translateX(2em);
+  }
+  .fade-leave-to {
+    opacity: 0;
+    transform: translateX(2em);
+  }
+
+  .fade-leave-active {
+    position: absolute;
 }
