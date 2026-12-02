@@ -9,7 +9,7 @@
 }
 
 :root{
-  --background: rgb(31, 31, 31);
+  --background: rgb(20, 20, 20);
   --white: rgb(255, 255, 255);
   --blue: rgb(1, 58, 251);
   --pink: rgb(255, 30, 247);
@@ -24,19 +24,20 @@ body{
   font-family: Anton;
 }
 
-section{
+main {
   height: 100dvh;
-  width: 100dvw;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+}
 
-  /* background-color: #000000;
-  opacity: 0.8;
-  background-image:  linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(to right, #ffffff 1px, #000000 1px);
-  background-size: 70px 70px; */
+section {
+  scroll-snap-align: start;
+  height: 100dvh;
 
-  background-image: url("grid.png");
+  /* background-image: url("grid.png");
   background-position: top;
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: cover; */
 
    color: var(--white);
 }
@@ -46,11 +47,13 @@ section{
     grid-template-columns: 1fr 1fr;
 
     .left-co{
-
+      background-color: var(--background);
+      background-image:  linear-gradient(grey 1px, transparent 1px), linear-gradient(to right, grey 1px, transparent 1px);
+      background-size: 10% 10%;
+    
       display: grid;
       grid-template-rows: 1fr 1fr;
 
-      
       .txt{
         display: flex;
         justify-content: center;
@@ -124,6 +127,11 @@ section{
     }
   }
   
+  .pres{
+    background-color: white;
+  }
+
+
   @keyframes float {
       0% {
           transform: translateY(0) rotate(-20deg);

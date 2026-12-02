@@ -14,7 +14,7 @@ export function useHeader(){
     function startTimer(){
         timer = setInterval(() => {
             index.value = (index.value + 1) % textList.length
-        }, 3000)
+        }, 3500)
     }
 
     function clearTimer(){
