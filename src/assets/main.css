@@ -34,12 +34,7 @@ section {
   scroll-snap-align: start;
   height: 100dvh;
 
-  /* background-image: url("grid.png");
-  background-position: top;
-  background-repeat: no-repeat;
-  background-size: cover; */
-
-   color: var(--white);
+  color: var(--white);
 }
 
   .header{
@@ -48,8 +43,8 @@ section {
 
     .left-co{
       background-color: var(--background);
-      background-image:  linear-gradient(grey 1px, transparent 1px), linear-gradient(to right, grey 1px, transparent 1px);
-      background-size: 10% 10%;
+      background-image: linear-gradient(#ffffff2d 1px, transparent 1px), linear-gradient(to right, #ffffff2d 1px, transparent 1px);
+      background-size: 6rem 6rem;
     
       display: grid;
       grid-template-rows: 1fr 1fr;
@@ -66,19 +61,22 @@ section {
         }
 
         h1{
-          font-size: 7em;
+          font-size: 8dvw;
+          text-shadow: -5px 5px 3px rgba(0, 0, 0, 0.201);
         }
 
         h2{
           font-family: IBM;
           font-weight: normal;
+          font-size: 1.3dvw;
+          text-shadow: -5px 5px 3px rgba(0, 0, 0, 0.201);
         }
       }
       .img{
         display: flex;
         justify-content: center;
         img{
-          height: 13em;
+          height: 30dvh;
           animation: float 3s infinite;
         }
       }
@@ -87,7 +85,7 @@ section {
 
     .right-co{
       display: grid;
-      grid-template-rows: 2fr 1fr;
+      grid-template-rows: 1fr 1fr;
 
       background-color: var(--blue);
 
@@ -99,10 +97,11 @@ section {
         padding: 5em;
 
         p{
-          font-size: 2.7em;
+          font-size: 2.7dvw;
           font-family: IBM;
           font-weight: 700;
           text-align: end;
+          text-shadow: -5px 5px 3px rgba(0, 0, 0, 0.201);
         }
       }
 
@@ -116,12 +115,24 @@ section {
         font-family: IBM;
         font-weight: 500;
 
+        a{
+          background-color: var(--white);
+          color: var(--background);
+          padding: 0.5em;
+          padding-left: 1em;
+          padding-right: 1em;
+          border-radius: 50px;
+          box-shadow: -5px 5px 3px rgba(0, 0, 0, 0.201);
+          outline: none;
+          text-decoration: none;
+        }
+
         span{
           color: var(--pink);
         }
 
         img{
-          width: 10em;
+          width: 15em;
         }
       }
     }
