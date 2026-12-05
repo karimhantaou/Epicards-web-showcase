@@ -1,6 +1,6 @@
 <script setup>
   import HeaderSection from './components/HeaderSection.vue';
-  import PresSection from './components/PresSection.vue.vue';
+  import PresSection from './components/PresSection.vue';
   import ContactSection from './components/ContactSection.vue';
   import TeaserSection from './components/TeaserSection.vue';
 </script>
