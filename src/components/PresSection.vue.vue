@@ -123,7 +123,7 @@ const active = ref('cartes')
       justify-content: center;
       gap: 2em;
 
-      padding: 2em 8em 2em 8em;
+      padding: 2em clamp(1.5em, 4vw, 8em);
 
       p{
         text-align: start;
@@ -137,10 +137,11 @@ const active = ref('cartes')
         padding-right: 1em;
         background-color: var(--green);
         border-radius: 50px;
+        box-shadow: -5px 5px 3px rgba(0, 0, 0, 0.201);
       }
 
       .title{
-        font-size: 5em;
+        font-size: clamp(2.8rem, 6.2vw, 5rem);
         display: flex;
         flex-direction: column;
 
@@ -165,7 +166,7 @@ const active = ref('cartes')
       justify-content: center;
       gap: 2em;
 
-      padding: 2em 8em 2em 2em;
+      padding: 2em clamp(1.5em, 4vw, 8em) 2em 1em;
 
       .panel{
         display: flex;
@@ -177,11 +178,12 @@ const active = ref('cartes')
         border-radius: 1.25em;
         background-color: var(--blue);
         color: var(--white);
+        box-shadow: -5px 5px 3px rgba(0, 0, 0, 0.201);
 
         h4{
           font-family: Anton;
           font-weight: normal;
-          font-size: 2.4em;
+          font-size: clamp(1.7rem, 5.5vw, 2.4rem);
           line-height: 1.05;
           text-transform: uppercase;
         }
@@ -212,7 +214,7 @@ const active = ref('cartes')
             width: 0.7em;
             height: 0.7em;
             border-radius: 50%;
-            background-color: var(--green);
+            background-color: var(--pink);
           }
         }
       }
@@ -234,6 +236,7 @@ const active = ref('cartes')
           font-size: 1em;
           cursor: pointer;
           transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+          box-shadow: -5px 5px 3px rgba(0, 0, 0, 0.201);
 
           &:hover{
             background-color: rgb(20 20 20 / 0.08);
@@ -249,20 +252,32 @@ const active = ref('cartes')
     }
   }
 
-  @media (max-width: 52rem){
+    @media (max-width: 52rem){
     .pres{
       grid-template-columns: 1fr;
 
       .left-co{
-        padding: 2em;
+        padding: 3em 1.5em 1em;
+        gap: 1.5em;
 
         .title{
-          font-size: 3.5em;
+          font-size: clamp(3rem, 13vw, 5rem);
         }
       }
 
       .right-co{
-        padding: 0 2em 2em;
+        padding: 1em 1.5em 3em;
+        gap: 1.5em;
+
+        /* les onglets passent au-dessus : ils ne bougent plus quand le contenu change */
+        nav{
+          order: -1;
+        }
+
+        .panel{
+          min-height: 0;
+          padding: 1.5em;
+        }
       }
     }
   }

@@ -2,10 +2,10 @@ import {ref} from 'vue'
 
 export function useHeader(){
     const textList: string[][] = [
-        ["Ouvre des boosters !", "Découvre tes camarades", "Complète ta collection..."],
-        ["Compose ton équipe,", "Affronte tes amis", "Enchaine les victoires !"],
-        ["C'est aussi ta carte de visite", "Compétences,", "Projets, Réseaux"],
-        ["On commence avec Epitech", "Ensuite les autres écoles !", "Puis le reste..."],
+        ["Ouvre des boosters - Découvre tes camarades - Complète ta collection"],
+        ["Compose ton équipe - Affronte tes amis - Enchaine les victoires"],
+        ["C'est aussi ta carte de visite - Tes compétences, projets et réseaux"],
+        ["On commence avec Epitech - Ensuite les autres écoles - Puis le reste"],
     ];
 
     const index = ref(0);
